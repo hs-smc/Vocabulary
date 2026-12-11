@@ -41,6 +41,10 @@ class Window():
         self.user_answers = []
         self.saved_quizzes = []
 
+        # make sure the database tables exist in case this is the first time the program is run
+        create_tables() 
+
+
         self.window = Tk()
         self.window.title("Vocabulary Quest")
         Label(self.window, text="Welcome to Vocabulary Quest",
@@ -58,30 +62,25 @@ class Window():
         self.topic_entry = Entry(self.window, width=25)
         self.topic_entry.grid(row=2, column=1, sticky=W)
 
-        Button(self.window, text="LEARN WORDS", width=14,
-               command=self.handle_learn_click).grid(row=1, column=2, rowspan=2, padx=5)
+        Button(self.window, text="LEARN WORDS & SAVE", command=self.handle_learn_click).grid(row=1, column=2, rowspan=2, padx=5)
         
         # ----- Row 3: output area, where all results are displayed -----
         self.output = Text(self.window, width=85, height=45, wrap=WORD)
         self.output.grid(row=3, column=0, columnspan=3, sticky=W, pady=5)
 
         # ----- Row 4: quiz controls  -----
-        Button(self.window, text="START QUIZ", width=14,
-               command=self.handle_start_quiz_click).grid(row=4, column=0, sticky=W)
+        Button(self.window, text="START QUIZ", width=14, command=self.handle_start_quiz_click).grid(row=4, column=0, sticky=W)
         Label(self.window, text="Your answer (A-D): ").grid(row=4, column=0, sticky=E)
         self.answer_entry = Entry(self.window, width=5)
         self.answer_entry.grid(row=4, column=1, sticky=W)
-        Button(self.window, text="SUBMIT ANSWER", width=14,
-               command=self.handle_answer_click).grid(row=4, column=2, padx=5)
+        Button(self.window, text="SUBMIT ANSWER", width=14, command=self.handle_answer_click).grid(row=4, column=2, padx=5)
 
         # ----- Row 5: saved results -----
-        Button(self.window, text="SAVED RESULTS", width=14,
-               command=self.handle_saved_results_click).grid(row=5, column=0, sticky=W, pady=5)
+        Button(self.window, text="SAVED RESULTS", width=14, command=self.handle_saved_results_click).grid(row=5, column=0, sticky=W, pady=5)
         Label(self.window, text="Saved Result number: ").grid(row=5, column=0, sticky=E)
         self.result_entry = Entry(self.window, width=5)
         self.result_entry.grid(row=5, column=1, sticky=W)
-        Button(self.window, text="VIEW WORDS", width=14,
-               command=self.handle_view_words_click).grid(row=5, column=2, padx=5)
+        Button(self.window, text="VIEW WORDS", width=14, command=self.handle_view_words_click).grid(row=5, column=2, padx=5)
 
         self.status_label = Label(self.window, text="Ready", anchor=W)
         self.status_label.grid(row=6, column=0, columnspan=3, sticky=W)
