@@ -7,7 +7,10 @@ Vocabulary Quest is a Python application that uses the Google Gemini API to help
 users learn new vocabulary in a language of their choice.
 
 ## Demo Video
-https://github.com/hs-smc/Vocabulary/blob/main/video3603415990.mp4
+
+
+https://github.com/user-attachments/assets/860a9c40-acac-443f-b792-dd2925ae4a35
+
 
 ## Features
 
