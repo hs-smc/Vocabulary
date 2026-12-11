@@ -238,8 +238,10 @@ def generate_quiz(client, vocab_list, language):
 
     prompt = build_quiz_prompt(vocab_list, language)
     response_text = ask_gemini(client, prompt)
-    print(f"Gemini returned {len(response_text.splitlines())} lines of text.") 
-    print(f"Gemini's raw response:\n{response_text}\n")  # debug: show Gemini's reply
+    
+    #print(f"Gemini returned {len(response_text.splitlines())} lines of text.") 
+    #print(f"Gemini's raw response:\n{response_text}\n")  # debug: show Gemini's reply
+    
     quiz = parse_quiz_response(response_text)
 
     if len(quiz) < NUM_QUESTIONS:
